@@ -1,0 +1,36 @@
+{
+  "Timing": {
+    "Dataset generation, PASTA-3 Key generation and message encryption with PASTA-3": "0.2445s",
+    "Cleartext implementation": "0.2592s",
+    "Client side preprocessing": "0.0115s",
+    "FHE Key Generation": "1.1158s",
+    "PASTA-3 key encoding and encryption": "0.2103s",
+    "(Encrypted) dataset preprocessing": "0.0204s",
+    "Encrypted PASTA-3 decryption": "3.9118s",
+    "Encrypted computation of mini workload": "0.7481s",
+    "Transciphered result decryption": "0.2339s",
+    "Transciphered result postprocessing": "0.0121s",
+    "Mini-workload result decryption": "0.2267s",
+    "Mini-workload result postprocessing": "0.0105s",
+    "Total": "7.0047s"
+  },
+  "Bandwidth": {
+    "Public and evaluation keys": "1.0G",
+    "Encrypted PASTA-3 key and ciphertext upload": "5.5M",
+    "Transciphered ciphertexts download": "2.0M",
+    "Mini-workload result download": "1.0M"
+  },
+  "Server Reported": {
+    "server_preprocess_dataset": "0.0012s",
+    "pasta_load_keys_and_input": "1.0898s",
+    "pasta_layer_generation": "0.0138s",
+    "pasta_linear_layers": "1.8519s",
+    "pasta_sbox_layers": "0.3349s",
+    "pasta_keystream_subtract": "0.0063s",
+    "pasta_decrypt_compute_total": "2.2242s",
+    "pasta_save_ciphertexts": "0.0026s",
+    "ip_load_keys_and_cts": "0.5299s",
+    "ip_compute_total": "0.1324s",
+    "ip_save_ciphertext": "0.0013s"
+  }
+}

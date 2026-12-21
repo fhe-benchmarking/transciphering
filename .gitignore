@@ -1,9 +1,10 @@
 # Build artefacts
 */build/
+submissions/*/build/
 io/
 third_party/
 harness/__pycache__/
-submission/target/
+submissions/aes/target/
 
 # Prerequisites
 *.d

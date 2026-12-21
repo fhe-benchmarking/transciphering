@@ -18,12 +18,14 @@ SMALL = 1
 MEDIUM = 2
 LARGE = 3
 
+
 def instance_name(size):
     """Return the string name of the instance size."""
     if size > LARGE:
         return "unknown"
     names = ["toy", "small", "medium", "large"]
     return names[size]
+
 
 class InstanceParams:
     """Parameters that differ for different instance sizes."""
@@ -54,17 +56,24 @@ class InstanceParams:
         """Return the submission directory of this repository."""
         return self.rootdir
 
-    def datadir(self):
-        """Return the dataset directory path."""
-        return self.rootdir / "datasets" / instance_name(self.size)
+    def datadir(self, cipher="aes"):
+        """Return the dataset directory path. AES uses datasets/<size> for
+        backward compatibility; other ciphers (e.g. pasta) use datasets/<cipher>/<size>."""
+        if cipher == "aes":
+            return self.rootdir / "datasets" / instance_name(self.size)
+        return self.rootdir / "datasets" / cipher / instance_name(self.size)
 
     def iodir(self):
         """Return the I/O directory path."""
         return self.rootdir / "io" / instance_name(self.size)
-    
-    def measuredir(self, mini_workload=0):
+
+    def measuredir(self, mini_workload=0, cipher="aes"):
         """Return the measurements directory path. Runs of the maximum
         mini-workload (0) use the instance name directly; runs of the
-        inner-product mini-workload (1) use an ip_-prefixed subdirectory."""
+        inner-product mini-workload (1) use an ip_-prefixed subdirectory.
+        AES measurements remain under measurements/<subdir>; PASTA
+        measurements are stored under measurements/pasta/<subdir>."""
         prefix = "ip_" if mini_workload == 1 else ""
-        return self.rootdir / "measurements" / (prefix + instance_name(self.size))
+        if cipher == "aes":
+            return self.rootdir / "measurements" / (prefix + instance_name(self.size))
+        return self.rootdir / "measurements" / cipher / (prefix + instance_name(self.size))
